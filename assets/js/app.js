@@ -238,8 +238,11 @@
     const list = $('todayMeals');
     if (!list || !diet?.day) return;
     const pick = (kind) => diet.day.find((row) => row.kind === kind);
-    const rows = [['早', pick('breakfast')], ['午', pick('lunch')], ['晚', pick('dinner')]];
-    if (gym.includes(weekday)) rows.push(['练后', pick('shake')]);
+    const trainingDay = gym.includes(weekday);
+    const rows = [['早', pick('breakfast')], ['午', pick('lunch')]];
+    if (trainingDay) rows.push(['练前', pick('preworkout')]);
+    rows.push(['晚', pick('dinner')]);
+    if (trainingDay) rows.push(['按需', pick('shake')]);
     list.innerHTML = rows.filter(([, row]) => row).map(([key, row]) =>
       `<li class="today-meal"><span>${escapeHTML(key)}</span><b>${escapeHTML(row.detail)}</b></li>`
     ).join('');
