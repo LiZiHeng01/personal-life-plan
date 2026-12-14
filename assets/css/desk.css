@@ -1,0 +1,44 @@
+#desk-open,#desk button[aria-pressed=true],#desk .selected,#desk-alert button:first-child { color:var(--status); background:var(--tint); border-color:color-mix(in srgb,var(--accent) 45%,transparent) }
+.top-actions { flex-wrap:wrap }
+#desk { width:min(650px,96vw); max-height:92dvh; padding:clamp(14px,3vw,24px); overscroll-behavior:contain }
+#desk [hidden] {display:none}
+#ds-note {flex:1; min-width:0}
+#desk details {margin:12px 0 18px; overflow-wrap:anywhere}
+#desk details summary {cursor:pointer; padding:10px 0}
+#desk h2 { font-size:21px }
+#desk h3,#ds-name { font-size:17px }
+#desk button,#desk select,#desk-alert button { min-height:44px; padding:6px 12px; font-size:14px }
+#desk select { font:inherit; border-radius:10px; background:var(--solid); border:1px solid var(--line); color:inherit; min-width:0 }
+#desk #ds-close,#desk-dismiss { font-size:22px; min-width:44px }
+#desk p,#ds-streak,#ds-total { color:var(--muted); font-size:13px; margin:7px 0 }
+.ds-row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap }
+.ds-tabs { justify-content:flex-start; margin:10px 0 16px }
+#ds-streak { margin-left:auto }
+.ds-stage { display:grid; grid-template-columns: 30% 1fr; align-items:center; padding:14px; border:1px solid var(--line); border-radius:18px; background:radial-gradient(circle at 15% 50%,var(--tint),transparent 55%),var(--wash); gap:12px }
+#ds-demo svg { display:block; width:100%; max-height:146px; color:var(--text) }
+#ds-time { font:bold 28px var(--mono); color:var(--status) }
+#ds-bar { width:100%; height:6px; accent-color:var(--accent); display:block; margin:10px 0 }
+#ds-phase,#desk #ds-msg {color:var(--status)}
+.ds-actions {margin:12px 0 18px}
+#desk #ds-start { flex:1; background:var(--accent); color:#201008; font-weight:700 }
+#ds-list,#ds-pair,#ds-counts {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:10px 0 14px}
+#ds-list button {display:flex; align-items:center; justify-content:space-between; gap:4px}
+#ds-list time {color:var(--muted)}
+#ds-counts {grid-template-columns:repeat(3,1fr)}
+#ds-counts div {background:var(--wash); padding:10px; border-radius:12px; font-size:13px}
+#ds-counts strong {display:block; font-size:20px; color:var(--status)}
+#ds-days { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:20px }
+#ds-days span { text-align:center; background:var(--wash); border-radius:6px; font:12px/28px var(--mono) }
+#ds-days .done { color:var(--status); background:var(--tint) }
+#ds-pair img { display:block; background:var(--wash); width:100%; height:clamp(140px,32vh,300px); object-fit:contain; border-radius:12px; margin:8px 0 }
+#ds-pair select { width:100% }
+#desk-alert {position:fixed; right:14px; bottom:18px; padding:8px; background:var(--solid); border:1px solid var(--line); border-radius:15px; z-index:100; box-shadow:0 8px 42px #0004}
+@media(max-width:520px){
+ #desk {padding:12px}
+ #desk button {padding:5px 8px;font-size:13px}
+ .ds-stage {grid-template-columns:26% 1fr; padding:10px;gap:6px}
+ #ds-time {font-size:20px}
+ #ds-name {font-size:15px}
+ #ds-list button {display:grid;justify-content:center;gap:0}
+ #desk-open {padding:0 8px}
+}

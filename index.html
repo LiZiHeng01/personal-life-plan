@@ -245,6 +245,7 @@ dialog input { display: block; width: 100%; min-height: 44px; color: inherit; ba
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
+<link rel="stylesheet" href="assets/css/desk.css">
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -272,6 +273,7 @@ dialog input { display: block; width: 100%; min-height: 44px; color: inherit; ba
     </div>
     <div class="top-date"><time id="date"></time><span class="weather" id="weather" aria-live="polite">--</span><output id="clock" aria-label="北京时间"></output></div>
     <div class="top-actions">
+      <button id="desk-open" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9v1m6-1v1m-7 4q4 5 8 0"/></svg>工位颜值</button>
       <button id="theme" type="button" aria-label="切换浅色主题" title="切换主题"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg></button>
       <button id="open-add" type="button" aria-keyshortcuts="Control+k Meta+k"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>添加</button>
       <button id="reset" type="button">重置</button>
@@ -977,7 +979,7 @@ function theme() {
 }
 $('theme').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; theme(); save(); });
 $('reset').addEventListener('click', () => {
-  if (!confirm('清空本浏览器里的打卡、饮水和自定义事项？')) return;
+  if (!confirm('清空本浏览器里的日常习惯、作息、饮食、饮水和自定义事项？工位记录与照片会保留。')) return;
   state.days = {};
   expanded = false;
   renderDay();
@@ -1083,5 +1085,49 @@ document.addEventListener('visibilitychange', () => {
 });
 
 </script>
+<aside id="desk-alert" hidden role="status"><button id="desk-go"></button><button aria-label="忽略提醒" id="desk-dismiss">×</button></aside>
+<dialog id="desk" aria-labelledby="desk-title">
+  <div class="ds-row"><h2 id="desk-title">工位颜值管理</h2><button id="ds-close" aria-label="关闭工位颜值管理">×</button></div>
+  <div class="ds-row ds-tabs">
+    <button id="ds-train" aria-pressed="true">今日训练</button>
+    <button id="ds-history" aria-pressed="false">记录与对比</button>
+    <span id="ds-streak"></span>
+  </div>
+  <div id="ds-today">
+    <div class="ds-stage">
+      <div id="ds-demo" aria-hidden="true"></div>
+      <div><div class="ds-row"><strong id="ds-name"></strong><output aria-live="off" id="ds-time"></output></div>
+        <progress id="ds-bar" value="0" max="120" aria-label="本轮进度"></progress>
+        <div id="ds-phase"></div><p id="ds-guide"></p>
+      </div>
+    </div>
+    <div class="ds-row ds-actions"><button id="ds-start"></button><button id="ds-reset">重置本轮</button></div>
+    <div class="ds-row"><h3>今日安排</h3><button id="ds-quick">快速练 2 分钟</button><span id="ds-total"></span></div>
+    <div id="ds-list"></div>
+    <div class="ds-row"><button id="ds-eyes">远眺练习 · 20 秒</button><button id="ds-remind" aria-pressed="false">工作日提醒</button></div>
+    <p id="ds-hint"></p>
+    <p>动作轻柔，头晕或疼痛时立即停止。练习有助于放松和调整坐姿，无法定向减掉下巴脂肪。日间注意防晒和保湿。</p>
+  </div>
+  <div id="ds-records" hidden>
+    <h3>坚持记录</h3><p>每天完成任一整组并确认打卡，计为一天。</p>
+    <div id="ds-counts"></div>
+    <div id="ds-days"></div>
+    <label for="ds-note">今日变化 · 坐姿、眼部疲劳或皮肤状态</label>
+    <div class="ds-row"><input id="ds-note" maxlength="120" placeholder="写下一句话，方便以后回看"><button id="ds-save">保存</button></div>
+    <details><summary>查看变化记录</summary>
+      <select id="ds-period" aria-label="记录范围"><option value="30">近 30 天</option><option value="60">近 60 天</option><option value="90">近 90 天</option><option value="0">全部日期</option></select>
+      <div id="ds-notes"></div>
+    </details>
+    <h3>每周照片对比</h3>
+    <p>尽量保持相同光线、距离和角度。照片仅保存在本浏览器，清除站点数据会丢失。</p>
+    <div class="ds-row"><select id="ds-angle" aria-label="照片角度"><option>正脸</option><option>侧脸</option></select>
+      <button id="ds-add">添加今天的照片</button><input type="file" hidden id="ds-file" accept="image/jpeg,image/png,image/webp"></div>
+    <p id="ds-photo-info" role="status"></p>
+    <div id="ds-pair"></div>
+    <button id="ds-clear">清空工位打卡和文字记录</button>
+  </div>
+  <p role="status" id="ds-msg"></p>
+</dialog>
+<script src="assets/js/desk.js"></script>
 </body>
 </html>
